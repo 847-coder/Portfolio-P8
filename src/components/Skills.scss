@@ -1,0 +1,130 @@
+.skills {
+    padding: 80px 8%;
+    color: #f5f5fa;
+    background-color: #13131b;
+
+    > h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 36px;
+        text-align: center;
+        margin: 0 0 15px;
+    }
+
+    > p {
+        font-family: "Inter", sans-serif;
+        color: #a9a7ba;
+        text-align: center;
+        margin: 0 0 40px;
+        line-height: 1.6;
+    }
+
+    &_container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &_card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: #1c1b29;
+        border: 1px solid #353246;
+        border-radius: 20px;
+        padding: 32px;
+        min-height: 280px;
+        box-sizing: border-box;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+
+        h3 {
+            font-family: "Space Grotesk", sans-serif;
+            color: #f5f5fa;
+            font-size: 23px;
+            font-weight: 600;
+            margin: 24px 0 16px;
+        }
+
+        p {
+            font-family: "Inter", sans-serif;
+            color: #a9a7ba;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 0 24px;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+    }
+
+    &_icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50px;
+        height: 50px;
+        background-color: #35264f;
+        color: #c49bff;
+        border-radius: 14px;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    &_technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+
+        span {
+            display: inline-block;
+            background-color: #2c263b;
+            color: #d4c1f5;
+            border: 1px solid #514361;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+        }
+    }
+}
+
+// Tablette
+@media (max-width: 1024px) {
+    .skills_container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// Mobile
+@media (max-width: 768px) {
+    .skills {
+        padding: 50px 5%;
+
+        > h2 {
+            font-size: 28px;
+        }
+
+        &_container {
+            grid-template-columns: 1fr;
+        }
+
+        &_card {
+            padding: 24px;
+            min-height: auto;
+        }
+    }
+}
+
+// Accessibilité
+@media (prefers-reduced-motion: reduce) {
+    .skills_card {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
