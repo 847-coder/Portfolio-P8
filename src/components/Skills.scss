@@ -1,17 +1,18 @@
+@use "../styles/breakpoints" as bp;
+
 .skills {
     padding: 80px 8%;
-    color: #f5f5fa;
-    background-color: #13131b;
+    color: var(--color-text);
+    background-color: var(--color-background);
 
     > h2 {
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 36px;
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 4vw, 36px);
         text-align: center;
         margin: 0 0 15px;
     }
 
     > p {
-        font-family: "Inter", sans-serif;
         color: #a9a7ba;
         text-align: center;
         margin: 0 0 40px;
@@ -30,24 +31,22 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        background-color: #1c1b29;
+        background-color: var(--color-surface);
         border: 1px solid #353246;
         border-radius: 20px;
         padding: 32px;
         min-height: 280px;
-        box-sizing: border-box;
         transition: transform 0.3s ease, border-color 0.3s ease;
 
         h3 {
-            font-family: "Space Grotesk", sans-serif;
-            color: #f5f5fa;
+            font-family: var(--font-heading);
+            color: var(--color-text);
             font-size: 23px;
             font-weight: 600;
             margin: 24px 0 16px;
         }
 
         p {
-            font-family: "Inter", sans-serif;
             color: #a9a7ba;
             font-size: 15px;
             line-height: 1.7;
@@ -56,7 +55,7 @@
 
         &:hover {
             transform: translateY(-5px);
-            border-color: #8b5cf6;
+            border-color: var(--color-primary);
         }
     }
 
@@ -85,40 +84,39 @@
             border: 1px solid #514361;
             border-radius: 8px;
             padding: 9px 12px;
-            font-family: "Inter", sans-serif;
             font-size: 13px;
         }
     }
 }
 
-// Tablette
-@media (max-width: 1024px) {
-    .skills_container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: bp.$tablet) {
+    .skills {
+        padding: 60px 6%;
+
+        &_container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &_card {
+            padding: 24px;
+        }
     }
 }
 
-// Mobile
-@media (max-width: 768px) {
+@media (max-width: bp.$mobile) {
     .skills {
         padding: 50px 5%;
-
-        > h2 {
-            font-size: 28px;
-        }
 
         &_container {
             grid-template-columns: 1fr;
         }
 
         &_card {
-            padding: 24px;
             min-height: auto;
         }
     }
 }
 
-// Accessibilité
 @media (prefers-reduced-motion: reduce) {
     .skills_card {
         transition: none;

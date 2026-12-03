@@ -1,3 +1,5 @@
+@use "../styles/breakpoints" as bp;
+
 .hero {
     min-height: 680px;
     padding-block: 60px;
@@ -58,7 +60,7 @@
     }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: bp.$tablet) {
     .hero {
         gap: 35px;
 
@@ -68,7 +70,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: bp.$mobile) {
     .hero {
         grid-template-columns: 1fr;
         min-height: auto;

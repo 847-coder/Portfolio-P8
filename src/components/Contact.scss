@@ -1,12 +1,14 @@
+@use "../styles/breakpoints" as bp;
+
 .contact {
     padding: 80px 8%;
-    background-color: #13131b;
-    color: #f5f5fa;
+    background-color: var(--color-background);
+    color: var(--color-text);
 
     h2 {
         text-align: center;
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 40px;
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 4vw, 40px);
         margin-bottom: 15px;
     }
 
@@ -31,7 +33,6 @@
     input,
     textarea {
         width: 100%;
-        box-sizing: border-box;
         padding: 15px;
         background-color: #1c1c27;
         border: 1px solid #353545;
@@ -60,6 +61,22 @@
 
         &:hover {
             background-color: #6d28d9;
+        }
+    }
+}
+
+@media (max-width: bp.$tablet) {
+    .contact {
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: bp.$mobile) {
+    .contact {
+        padding: 50px 5%;
+
+        > p {
+            margin-bottom: 30px;
         }
     }
 }

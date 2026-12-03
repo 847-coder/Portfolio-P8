@@ -1,3 +1,5 @@
+@use "../styles/breakpoints" as bp;
+
 .carousel {
     position: relative;
     height: clamp(240px, 30vw, 340px);
@@ -24,8 +26,8 @@
         background: rgba(0, 0, 0, 0.7);
         color: var(--color-text);
         border: none;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     &_previous {
@@ -54,6 +56,24 @@
             &.active {
                 background: var(--color-primary);
             }
+        }
+    }
+}
+
+@media (max-width: bp.$mobile) {
+    .carousel {
+        height: clamp(200px, 55vw, 300px);
+
+        &_previous {
+            left: 8px;
+        }
+
+        &_next {
+            right: 8px;
+        }
+
+        &_dots {
+            bottom: 10px;
         }
     }
 }

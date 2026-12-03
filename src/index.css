@@ -52,26 +52,10 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-.app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.app > main {
-    flex: 1;
-}
-
 .container {
     width: calc(100% - 48px);
     max-width: var(--container-width);
     margin-inline: auto;
-}
-
-@media (max-width: 768px) {
-    .container {
-        width: calc(100% - 40px);
-    }
 }
 
 .btn {
@@ -104,16 +88,6 @@ button:focus-visible {
 
 .btn-secondary:hover {
     background-color: var(--color-surface);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .btn {
-        transition: none;
-    }
 }
 
 .section {
@@ -151,8 +125,35 @@ button:focus-visible {
     padding: 32px;
 }
 
+/* Tablette */
+@media (max-width: 1024px) {
+    .section {
+        padding-block: 60px;
+    }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
+    .container {
+        width: calc(100% - 40px);
+    }
+
     .section {
         padding-block: 50px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn {
+        transition: none;
     }
 }

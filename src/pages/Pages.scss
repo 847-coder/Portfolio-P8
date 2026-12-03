@@ -1,18 +1,20 @@
+@use "../styles/breakpoints" as bp;
+
 .page {
     max-width: 1200px;
     min-height: 75vh;
     margin: 0 auto;
     padding: 80px 24px;
-    color: #f5f5fa;
+    color: var(--color-text);
 
     h1 {
-        font-family: "Space Grotesk", sans-serif;
-        font-size: clamp(36px, 5vw, 56px);
+        font-family: var(--font-heading);
+        font-size: clamp(32px, 5vw, 56px);
         margin-bottom: 20px;
     }
 
     h2 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: var(--font-heading);
         margin-bottom: 20px;
     }
 
@@ -35,13 +37,13 @@
     &_back {
         display: block;
         margin-bottom: 30px;
-        color: #c4a5fa;
+        color: var(--color-primary-light);
         text-decoration: none;
     }
 
     &_about {
         display: grid;
-        grid-template-columns: 1.3fr 1fr;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
         align-items: start;
         gap: 50px;
 
@@ -79,7 +81,7 @@
     }
 
     .carousel {
-        height: 480px;
+        height: clamp(240px, 48vw, 480px);
     }
 
     > a.projects_button {
@@ -87,7 +89,21 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: bp.$tablet) {
+    .page {
+        padding-block: 60px;
+
+        &_projects {
+            gap: 20px;
+        }
+
+        &_about {
+            gap: 30px;
+        }
+    }
+}
+
+@media (max-width: bp.$mobile) {
     .page {
         padding: 50px 20px;
 
@@ -95,11 +111,15 @@
         &_about {
             grid-template-columns: 1fr;
         }
+
+        &_section {
+            margin-top: 30px;
+        }
     }
 
     .project-detail {
-        .carousel {
-            height: 260px;
+        section {
+            margin-top: 30px;
         }
     }
 }

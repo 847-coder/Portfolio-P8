@@ -13,7 +13,7 @@ import ProjectPage from "./pages/ProjectPage";
 import "./App.css";
 
 const App = () => {
-    const email = "ton-email@example.com";
+    const email = "wassimbentafat646@gmail.com";
 
     return (
         <div className="app">
@@ -67,10 +67,8 @@ const App = () => {
                 />
             </Routes>
 
-            <Footer
-                github=""
-                linkedin=""
-            />
+            <Footer github="https://github.com/847-coder" />
+
         </div>
     );
 };

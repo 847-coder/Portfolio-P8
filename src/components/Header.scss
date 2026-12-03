@@ -1,3 +1,5 @@
+@use "../styles/breakpoints" as bp;
+
 .header {
     min-height: 90px;
     display: flex;
@@ -39,7 +41,25 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: bp.$tablet) {
+    .header {
+        min-height: 80px;
+
+        &_logo {
+            font-size: 22px;
+        }
+
+        &_nav {
+            gap: 20px;
+
+            a {
+                font-size: 13px;
+            }
+        }
+    }
+}
+
+@media (max-width: bp.$mobile) {
     .header {
         position: relative;
         min-height: 70px;

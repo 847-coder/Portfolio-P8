@@ -1,3 +1,5 @@
+@use "../styles/breakpoints" as bp;
+
 .projects {
     .project-card {
         margin-top: 32px;
@@ -7,5 +9,17 @@
         display: flex;
         width: fit-content;
         margin: 32px auto 0;
+    }
+}
+
+@media (max-width: bp.$mobile) {
+    .projects {
+        .project-card {
+            margin-top: 24px;
+        }
+
+        &_all {
+            margin-top: 24px;
+        }
     }
 }

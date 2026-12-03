@@ -6,9 +6,9 @@ const projects = [
         description: "Création d'un portfolio dynamique pour une architecte.",
         technologies: ["HTML", "CSS", "JavaScript", "API REST"],
         images: [
-            "/projects/sophie-1.png",
-            "/projects/sophie-2.png",
-            "/projects/sophie-3.png"
+            "/projects/sophie-1.jpg",
+            "/projects/sophie-2.jpg",
+            "/projects/sophie-3.jpg"
         ],
         context: "Développement d'une interface dynamique pour une architecte.",
         features: [
@@ -17,7 +17,7 @@ const projects = [
             "Authentification administrateur",
             "Ajout et suppression de projets"
         ],
-        github: ""
+        github: "https://github.com/847-coder/Portfolio-architecte-sophie-bluel"
     },
     {
         id: "mon-vieux-grimoire",
@@ -26,7 +26,11 @@ const projects = [
         description: "Développement d'une API REST pour un site de notation de livres.",
         technologies: ["Node.js", "Express", "MongoDB", "JWT"],
         images: [
-            "/projects/grimoire-1.png"
+            "/projects/grimoire-1.jpg",
+            "/projects/grimoire-2.jpg",
+            "/projects/grimoire-3.jpg",
+            "/projects/grimoire-4.jpg",
+            "/projects/grimoire-5.jpg"
         ],
         context: "Conception du back-end d'une application de notation de livres.",
         features: [
@@ -35,7 +39,7 @@ const projects = [
             "Système de notation",
             "Optimisation des images avec Sharp"
         ],
-        github: ""
+        github: "https://github.com/847-coder/Mon-Vieux-Grimoire"
     }
 ];
 
