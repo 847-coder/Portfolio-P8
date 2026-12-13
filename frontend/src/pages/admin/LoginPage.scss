@@ -1,0 +1,114 @@
+.admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(139, 92, 246, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(139, 92, 246, 0.08),
+            transparent 40%
+        ),
+        #090813;
+
+    &__content {
+        width: 100%;
+        max-width: 400px;
+
+        h1 {
+            margin: 0;
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--color-text);
+        }
+
+        p {
+            margin: 12px 0 40px;
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 18px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 16px;
+            background: #13121e;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            color: var(--color-text);
+            font-size: 14px;
+
+            &:focus {
+                outline: none;
+                border-color: var(--color-primary);
+            }
+        }
+    }
+
+    &__password {
+        position: relative;
+
+        input {
+            padding-right: 90px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 12px;
+        }
+    }
+
+    &__submit {
+        margin-top: 12px;
+        padding: 16px;
+        border: none;
+        border-radius: 10px;
+        background: var(--color-primary);
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #7545db;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+    }
+
+    &__error {
+        color: #f87171;
+        font-size: 13px;
+    }
+}

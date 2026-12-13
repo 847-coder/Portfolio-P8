@@ -1,12 +1,13 @@
 import "./Header.scss";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { isAuthenticated } from "../services/authService";
 
 const navLinks = [
     { label: "À propos", path: "/about" },
     { label: "Compétences", path: "/skills" },
     { label: "Projets", path: "/projects" },
-    { label: "Contact", path: "/contact" }
+    { label: "Contact", path: "/contact" },
 ];
 
 const Header = () => {
@@ -42,6 +43,13 @@ const Header = () => {
                         {link.label}
                     </Link>
                 ))}
+
+                <Link
+                    to={isAuthenticated() ? "/admin" : "/admin/login"}
+                    onClick={() => setMenuOpen(false)}
+                >
+                    {isAuthenticated() ? "Administration" : "Connexion"}
+                </Link>
             </nav>
 
         </header>

@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, Link, Outlet } from "react-router-dom";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -10,40 +10,39 @@ import SkillsPage from "./pages/SkillsPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectPage from "./pages/ProjectPage";
 
+import LoginPage from "./pages/admin/LoginPage";
+import AdminPage from "./pages/admin/AdminPage";
+import ProtectedRoute from "./components/admin/ProtectedRoute";
+
 import "./App.css";
 
-const App = () => {
-    const email = "ton-email@example.com";
-
+const PublicLayout = () => {
     return (
         <div className="app">
             <Header />
 
-            <Routes>
-                <Route
-                    path="/"
-                    element={<Home email={email} />}
-                />
+            <Outlet />
 
-                <Route
-                    path="/about"
-                    element={<AboutPage />}
-                />
+            <Footer github="https://github.com/847-coder" linkedin="" />
+        </div>
+    );
+};
 
-                <Route
-                    path="/skills"
-                    element={<SkillsPage />}
-                />
+const App = () => {
+    const email = "wassimbentafat646@gmail.com";
 
-                <Route
-                    path="/projects"
-                    element={<ProjectsPage />}
-                />
+    return (
+        <Routes>
+            <Route element={<PublicLayout />}>
+                <Route path="/" element={<Home email={email} />} />
 
-                <Route
-                    path="/projects/:id"
-                    element={<ProjectPage />}
-                />
+                <Route path="/about" element={<AboutPage />} />
+
+                <Route path="/skills" element={<SkillsPage />} />
+
+                <Route path="/projects" element={<ProjectsPage />} />
+
+                <Route path="/projects/:id" element={<ProjectPage />} />
 
                 <Route
                     path="/contact"
@@ -59,19 +58,26 @@ const App = () => {
                     element={
                         <main className="page">
                             <h1>Page introuvable</h1>
-                            <Link to="/">
-                                Retour à l'accueil
-                            </Link>
+                            <Link to="/">Retour à l'accueil</Link>
                         </main>
                     }
                 />
-            </Routes>
+            </Route>
 
-            <Footer
-                github=""
-                linkedin=""
+            <Route
+                path="/admin/login"
+                element={<LoginPage />}
             />
-        </div>
+
+            <Route
+                path="/admin"
+                element={
+                    <ProtectedRoute>
+                        <AdminPage />
+                    </ProtectedRoute>
+                }
+            />
+        </Routes>
     );
 };
 

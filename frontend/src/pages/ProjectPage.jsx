@@ -1,19 +1,41 @@
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/Carousel";
-import projects from "../data/projects";
+import { getProjectById } from "../services/projectService";
 import "./Pages.scss";
 
 const ProjectPage = () => {
     const { id } = useParams();
 
-    const project = projects.find(
-        (project) => project.id === id
-    );
+    const [project, setProject] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    if (!project) {
+    useEffect(() => {
+        setLoading(true);
+        setError(null);
+        setProject(null);
+
+        getProjectById(id)
+            .then((data) => setProject(data))
+            .catch((error) => setError(error.message))
+            .finally(() => setLoading(false));
+    }, [id]);
+
+    if (loading) {
         return (
             <main className="page">
-                <h1>Projet introuvable</h1>
+                <p>Chargement du projet...</p>
+            </main>
+        );
+    }
+
+    if (error || !project) {
+        return (
+            <main className="page">
+                <h1>Impossible d'afficher le projet</h1>
+
+                {error && <p>{error}</p>}
 
                 <Link to="/projects">
                     Retour aux projets
@@ -44,22 +66,26 @@ const ProjectPage = () => {
                 title={project.title}
             />
 
-            <section>
-                <h2>Contexte du projet</h2>
-                <p>{project.context}</p>
-            </section>
+            {project.context && (
+                <section>
+                    <h2>Contexte du projet</h2>
+                    <p>{project.context}</p>
+                </section>
+            )}
 
-            <section>
-                <h2>Fonctionnalités développées</h2>
+            {project.features?.length > 0 && (
+                <section>
+                    <h2>Fonctionnalités développées</h2>
 
-                <ul>
-                    {project.features.map((feature) => (
-                        <li key={feature}>
-                            {feature}
-                        </li>
-                    ))}
-                </ul>
-            </section>
+                    <ul>
+                        {project.features.map((feature) => (
+                            <li key={feature}>
+                                {feature}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             <section>
                 <h2>Technologies utilisées</h2>
@@ -73,10 +99,10 @@ const ProjectPage = () => {
                 </div>
             </section>
 
-            {project.github && (
+            {project.githubLink && (
                 <a
                     className="projects_button"
-                    href={project.github}
+                    href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
                 >
