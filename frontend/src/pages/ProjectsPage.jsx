@@ -17,11 +17,14 @@ const ProjectsPage = () => {
 
     return (
         <main className="page">
-            <h1>Mes projets</h1>
+            <h1>Mes projets de développement web</h1>
 
             <p className="page_description">
-                Découvrez les applications et sites web
-                que j'ai développés.
+                Découvrez mes réalisations en développement web
+                front-end, back-end et Full-Stack, notamment
+                la création d'interfaces dynamiques, d'API REST
+                et d'applications utilisant React, Node.js
+                et MongoDB.
             </p>
 
             {loading && <p>Chargement des projets...</p>}

@@ -1,5 +1,5 @@
 import "./Hero.scss";
-import aboutImage from "../assets/about-code.png";
+import aboutImage from "../assets/about-code.webp";
 
 const Hero = ({ title, highlight, description }) => {
     return (

@@ -90,11 +90,11 @@ button:focus-visible {
 }
 
 .btn-primary {
-    background-color: var(--color-primary);
+    background-color: #6d28d9;
 }
 
 .btn-primary:hover {
-    background-color: #7545db;
+    background-color: #5b21b6;
 }
 
 .btn-secondary {

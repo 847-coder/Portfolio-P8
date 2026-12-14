@@ -1,4 +1,4 @@
-import aboutImage from "../assets/about-code.png";
+import aboutImage from "../assets/about-code.webp";
 import "./Pages.scss";
 
 const AboutPage = () => {
@@ -12,8 +12,8 @@ const AboutPage = () => {
 
                     <p>
                         Je suis Wassim Bentafat, développeur web
-                        Full-Stack junior, passionné par les nouvelles
-                        technologies et la cybersécurité.
+                        Full-Stack junior basé à Paris, passionné par
+                        les nouvelles technologies et la cybersécurité.
                     </p>
 
                     <h2>Mon parcours</h2>
@@ -68,7 +68,7 @@ const AboutPage = () => {
 
                 <img
                     src={aboutImage}
-                    alt="Environnement de développement"
+                    alt="Environnement de développement web"
                 />
             </div>
         </main>

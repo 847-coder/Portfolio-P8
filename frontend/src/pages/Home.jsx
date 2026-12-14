@@ -8,27 +8,27 @@ const Home = ({ email }) => {
     return (
         <main>
             <Hero
-                title="Je transforme des idées en"
-                highlight="expériences web."
-                description="Développeur web passionné par la conception d'applications modernes, performantes et accessibles."
+                title="Développeur Full-Stack"
+                highlight="junior à Paris."
+                description="Je conçois des applications web modernes avec JavaScript, React, Node.js et MongoDB. Passionné par le développement logiciel, la cybersécurité et le DevSecOps."
             />
 
             <About
                 title="Un développeur"
                 highlight="passionné."
-                description="Passionné par le développement web et les nouvelles technologies, je conçois des applications en associant créativité, rigueur technique et expérience utilisateur."
+                description="Formé chez OpenClassrooms, je développe des applications web front-end et back-end en associant rigueur technique, qualité du code et expérience utilisateur."
             />
 
             <Skills
-                title="Mes outils"
-                highlight="pour créer."
-                description="Les technologies et méthodes que j'utilise pour concevoir mes applications web."
+                title="Mes compétences"
+                highlight="techniques."
+                description="Découvrez les technologies et méthodes que j'utilise : React, Node.js, Express, MongoDB, API REST, Git et méthodologie Agile."
             />
 
             <Projects
-                title="Mes"
-                highlight="réalisations."
-                description="Découvrez une sélection de mes projets de développement web."
+                title="Mes projets"
+                highlight="de développement web."
+                description="Découvrez mes réalisations en développement front-end, back-end et Full-Stack, de la conception d'interfaces dynamiques à la création d'API sécurisées."
             />
 
             <Contact email={email} />

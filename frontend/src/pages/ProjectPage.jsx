@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+
 import Carousel from "../components/Carousel";
+import SEO from "../components/SEO";
+
 import { getProjectById } from "../services/projectService";
+
 import "./Pages.scss";
 
 import {
@@ -52,6 +56,11 @@ const ProjectPage = () => {
     if (loading) {
         return (
             <main className="page">
+                <SEO
+                    title="Chargement du projet | Wassim Bentafat"
+                    description="Découvrez mes projets de développement web."
+                />
+
                 <p>Chargement du projet...</p>
             </main>
         );
@@ -60,6 +69,12 @@ const ProjectPage = () => {
     if (error || !project) {
         return (
             <main className="page">
+                <SEO
+                    title="Projet indisponible | Wassim Bentafat"
+                    description="Ce projet est actuellement indisponible."
+                    noIndex={true}
+                />
+
                 <h1>Impossible d'afficher le projet</h1>
 
                 {error && <p>{error}</p>}
@@ -73,6 +88,11 @@ const ProjectPage = () => {
 
     return (
         <main className="page project-detail">
+            <SEO
+                title={`${project.title} | Wassim Bentafat`}
+                description={project.description}
+            />
+
             <Link to="/projects" className="page_back">
                 ← Retour aux projets
             </Link>
