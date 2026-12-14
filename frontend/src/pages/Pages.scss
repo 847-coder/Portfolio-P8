@@ -1,0 +1,128 @@
+.page {
+    max-width: 1200px;
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 80px 24px;
+    color: #f5f5fa;
+
+    h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(36px, 5vw, 56px);
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-family: "Space Grotesk", sans-serif;
+        margin-bottom: 20px;
+    }
+
+    p,
+    li {
+        color: #b6b6c5;
+        line-height: 1.8;
+    }
+
+    &_description {
+        margin-bottom: 40px;
+    }
+
+    &_projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    &_back {
+        display: block;
+        margin-bottom: 30px;
+        color: #c4a5fa;
+        text-decoration: none;
+    }
+
+    &_about {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        align-items: start;
+        gap: 50px;
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 16px;
+        }
+    }
+
+    &_section {
+        margin-top: 40px;
+    }
+
+    ul {
+        padding-left: 24px;
+    }
+}
+
+.project-detail {
+    max-width: 1000px;
+
+    &_category {
+        display: block;
+        color: #a78bfa;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    section {
+        margin-top: 40px;
+    }
+
+    .carousel {
+        height: 480px;
+    }
+
+    .projects_technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 20px 0;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            font-size: 14px;
+
+            svg {
+                font-size: 20px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    > a.projects_button {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page {
+        padding: 50px 20px;
+
+        &_projects,
+        &_about {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .project-detail {
+        .carousel {
+            height: 260px;
+        }
+    }
+}
