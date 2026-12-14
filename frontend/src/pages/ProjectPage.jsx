@@ -4,6 +4,33 @@ import Carousel from "../components/Carousel";
 import { getProjectById } from "../services/projectService";
 import "./Pages.scss";
 
+import {
+    SiHtml5,
+    SiJavascript,
+    SiReact,
+    SiNodedotjs,
+    SiExpress,
+    SiMongodb,
+    SiMongoose,
+    SiJsonwebtokens,
+    SiSharp
+} from "react-icons/si";
+
+import { FaCss3Alt } from "react-icons/fa";
+
+const technologyIcons = {
+    HTML5: SiHtml5,
+    CSS3: FaCss3Alt,
+    JavaScript: SiJavascript,
+    React: SiReact,
+    "Node.js": SiNodedotjs,
+    Express: SiExpress,
+    MongoDB: SiMongodb,
+    Mongoose: SiMongoose,
+    JWT: SiJsonwebtokens,
+    Sharp: SiSharp
+};
+
 const ProjectPage = () => {
     const { id } = useParams();
 
@@ -69,6 +96,7 @@ const ProjectPage = () => {
             {project.context && (
                 <section>
                     <h2>Contexte du projet</h2>
+
                     <p>{project.context}</p>
                 </section>
             )}
@@ -91,11 +119,19 @@ const ProjectPage = () => {
                 <h2>Technologies utilisées</h2>
 
                 <div className="projects_technologies">
-                    {project.technologies.map((technology) => (
-                        <span key={technology}>
-                            {technology}
-                        </span>
-                    ))}
+                    {project.technologies.map((technology) => {
+                        const Icon = technologyIcons[technology];
+
+                        return (
+                            <span key={technology}>
+                                {Icon && (
+                                    <Icon aria-hidden="true" />
+                                )}
+
+                                {technology}
+                            </span>
+                        );
+                    })}
                 </div>
             </section>
 
