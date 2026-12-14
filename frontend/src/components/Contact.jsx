@@ -1,13 +1,17 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import "./Contact.scss";
 
-const Contact = ({ email }) => {
+const Contact = () => {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
         subject: "",
         message: ""
     });
+
+    const [isSending, setIsSending] = useState(false);
+    const [status, setStatus] = useState("");
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -18,21 +22,43 @@ const Contact = ({ email }) => {
         }));
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        const subject = encodeURIComponent(
-            formData.subject
-        );
+        if (isSending) return;
 
-        const body = encodeURIComponent(
-            `Nom : ${formData.name}\n` +
-            `Email : ${formData.email}\n\n` +
-            formData.message
-        );
+        setIsSending(true);
+        setStatus("");
 
-        window.location.href =
-            `mailto:${email}?subject=${subject}&body=${body}`;
+        try {
+            await emailjs.send(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                formData,
+                {
+                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+                }
+            );
+
+            setStatus("Votre message a bien été envoyé !");
+
+            setFormData({
+                name: "",
+                email: "",
+                subject: "",
+                message: ""
+            });
+
+        } catch (error) {
+            console.error("Erreur EmailJS :", error);
+
+            setStatus(
+                "Une erreur est survenue. Veuillez réessayer."
+            );
+
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (
@@ -97,9 +123,15 @@ const Contact = ({ email }) => {
                     required
                 />
 
-                <button type="submit">
-                    Ouvrir ma messagerie
+                <button type="submit" disabled={isSending}>
+                    {isSending
+                        ? "Envoi en cours..."
+                        : "Envoyer le message"}
                 </button>
+
+                <p role="status" aria-live="polite">
+                    {status}
+                </p>
             </form>
         </section>
     );
